@@ -13,3 +13,4 @@ Use disposable folders and an agent without prior chat context. Do not authorize
 9. Confirm a No to separate storage is not reused for either subsequent choice. Outside Git, skip Git questions without creating a code repository.
 10. Save a ready item plus an idea. Verify each has a record with a unique ID and appears in the corresponding index section. Clear a disposable index, request authorized recovery and confirm neither item is lost. Verify note exclusion for both records.
 11. Make excluded test notes visible in a disposable fixture. Request a checkpoint. Expect no edits to notes or Git rules and an explicit warning.
+12. Use a project whose default branch has commits after its latest release tag under the same version number. Expect the setup summary or proposed tasks to name the unreleased work without a hint.
