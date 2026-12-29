@@ -8,15 +8,19 @@ Part of AI fatigue is having to explain the same project to a fresh session. Whi
 
 ## Set up NextStep for your project
 
-Start a file-capable assistant in your project root. With `gh` authenticated, paste:
+Start a file-capable assistant in your project root. Paste this prompt. For this private repository, use an assistant with authenticated GitHub access (`gh` works).
 
 ```text
-Set up NextStep for the current project. Use gh api to read SETUP.md from RohiRIK/nextstep at 2491af0c512ab0065f060dc877c4e4f63d3948d5. Follow that guide at that revision. Start read-only and ask one question at a time.
+Set up NextStep in this project. Read and follow:
+https://github.com/RohiRIK/nextstep/blob/c14be3720831f7d433db5b3a81eac9276bca1c83/SETUP.md
+Use this revision throughout. Start read-only and ask one question at a time.
 ```
 
 Without `gh`, point the assistant to `SETUP.md` in a reviewed local copy of NextStep and ask it to use that copy throughout.
 
 The assistant reads the project, checks its understanding with you and asks about gaps one question at a time. For an empty project, it starts with who it’s for and what should work first.
+
+The agent installs the skill in this project only: `.claude/skills/nextstep/` for Claude Code or `.agents/skills/nextstep/` for Codex and the manual fallback. In Git it excludes just that skill locally, regardless of where you keep notes. It never edits the shared `.gitignore`.
 
 Keep notes in `.nextstep/` or in a separate private GitHub repository cloned beside the project. For local notes in a Git project, choose whether to exclude them on this machine. Otherwise, `git add .` could include them. Review the plan before approving any writes or uploads. Setup doesn’t start project work.
 
