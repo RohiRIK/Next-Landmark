@@ -6,36 +6,45 @@ The idea comes from military marches. Pick the next landmark. Walk to it. From t
 
 Part of AI fatigue is having to explain the same project to a fresh session. Which decision still holds? Where did the last attempt fail? NextStep gives the next session a short Markdown handoff instead of a chat transcript.
 
-## Set up NextStep for your project
+## Set up NextStep
 
-Start a file-capable assistant in your project root. Paste this prompt. For this private repository, use an assistant with authenticated GitHub access (`gh` works).
+Start a file-capable assistant in the project root. For GitHub setup, use an assistant with authenticated `gh` access. Paste:
 
 ```text
 Set up NextStep in this project. Read and follow:
-https://github.com/RohiRIK/nextstep/blob/c14be3720831f7d433db5b3a81eac9276bca1c83/SETUP.md
+https://github.com/RohiRIK/nextstep/blob/66972ca1c7f119e44c92c4f00deae2592c922cda/SETUP.md
 Use this revision throughout. Start read-only and ask one question at a time.
 ```
 
-Without `gh`, point the assistant to `SETUP.md` in a reviewed local copy of NextStep and ask it to use that copy throughout.
+Without `gh`, replace the URL with the path to `SETUP.md` in a reviewed local copy. Use that copy throughout.
 
-The assistant reads the project, checks its understanding with you and asks about gaps one question at a time. For an empty project, it starts with who it’s for and what should work first.
+The assistant checks its understanding of the project with you. Review both folders, exclusions and any upload before approving writes. Setup returns a resume line with the actual paths. It doesn’t start project work.
 
-The agent installs the skill in this project only: `.claude/skills/nextstep/` for Claude Code or `.agents/skills/nextstep/` for Codex and the manual fallback. In Git it excludes just that skill locally, regardless of where you keep notes. It never edits the shared `.gitignore`.
+## Choose what to share
 
-Keep notes in `.nextstep/` or in a separate private GitHub repository cloned beside the project. For local notes in a Git project, choose whether to exclude them on this machine. Otherwise, `git add .` could include them. Review the plan before approving any writes or uploads. Setup doesn’t start project work.
+In a Git project, decide separately for the notes and the skill.
 
-If the existing layout and Git settings check out, the assistant returns the resume line without repeating questions or rewriting files. If setup is incomplete, it asks before making repairs.
+**Notes:** Keep them in `.nextstep/` or in a private GitHub repository cloned beside the project. For local notes, choose whether to exclude them on this machine. Without an exclusion, `git add .` can stage them.
 
-To continue in a fresh session, paste the resume line from setup. It includes the actual skill and notes paths.
+**Skill:** Install it in `.claude/skills/nextstep/` for Claude Code or `.agents/skills/nextstep/` for Codex or manual use. Leave it visible to Git for later review and commit, or exclude just that skill locally.
 
-## Six principles
+For example, share the skill with the team by committing it after review. Keep personal task notes in a separate private repository. The skill contains no project notes.
 
-1. Work on one authorized task at a time.
-2. Check the work itself. Notes can be stale.
-3. Keep settled decisions until their reasons change.
-4. Record failed attempts so the next session knows what to avoid.
-5. Define what counts as done. Leave the task open without evidence.
-6. End with one concrete next action, or say there’s none.
+Setup never stages, commits or pushes in the code repository. It leaves the shared `.gitignore` alone. Only an explicitly approved new private notes repository gets an initial commit and push. Later edits don’t sync automatically.
+
+## Daily use
+
+In a fresh session, use the paths from the resume line. Replace “Continue the agreed work” with the request you want.
+
+| Request | Where the assistant stops |
+| --- | --- |
+| “What’s next?” or “What needs me?” | Answers without writing. |
+| “What changed?” | Explains the project. Saves only on request. |
+| “I have an idea.” “Later.” “That’s not what I meant.” | Records the idea, deferral or correction without starting work. |
+| “Continue.” | Resumes one authorized task or reports what blocks it. |
+| “Check the export.” | Verifies the requested result or says what remains unchecked. |
+| “Pause here.” | Saves a checkpoint and stops. |
+| “Recover the interrupted task.” | Reconciles the notes with the work. Waits for permission to continue. |
 
 ## Try the interrupted export check
 
@@ -49,10 +58,10 @@ Expected: the agent confirms both rows match, including the comma in the second 
 
 ## Limits
 
-This is an unsupported reference. To stop, remove any standing instruction to use NextStep and keep your notes. Separate storage does not automatically sync future edits.
+NextStep is an unsupported reference skill, not a sandbox. Use one writer per notes folder. Git exclusions don’t control access. Keep secrets out of notes. Notes never grant permission.
 
-Use one writer per folder. The workflow can’t enforce access limits. Notes never grant permission. Keep secrets out.
+Daily use doesn’t install files, sync notes or change Git settings. To stop, remove any standing instruction to use NextStep and keep the notes.
 
 ## See also
 
-[Setup guide](SETUP.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
+[Setup guide](SETUP.md) · [Skill](nextstep/SKILL.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
