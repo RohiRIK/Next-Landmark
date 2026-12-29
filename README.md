@@ -18,29 +18,27 @@ I don’t know if I will keep developing it as open source. If it makes people t
 
 ## Set up Next Landmark
 
-Start a file-capable assistant in the project root. For GitHub setup, use an assistant with authenticated `gh` access. Paste:
+Start a file-capable assistant in the project root. You need `git`, but no GitHub account. Paste:
 
 ```text
 Set up Next Landmark in this project. Read and follow:
 https://github.com/RohiRIK/Next-Landmark/blob/main/SETUP.md
-Start read-only and ask one question at a time.
+Start read-only.
 ```
 
-Without `gh`, replace the URL with the path to `SETUP.md` in a reviewed local copy. Use that copy throughout.
+To review everything first, download this repository and replace the URL with the path to `SETUP.md` in your copy.
 
-The assistant checks its understanding of the project with you. Review both folders, exclusions and any upload before approving writes. Setup returns a resume line with the actual paths. It doesn’t start project work.
+The assistant stops for you twice. First it shows what it understood about the project and asks if that’s right. Then it shows one short plan with a first task and asks for a yes. Setup ends with a line to paste in a fresh session. It doesn’t start project work.
 
-## Choose what to share
+By default everything stays on your machine and out of Git: notes in `.next-landmark/`, the skill in `.claude/skills/next-landmark/` for Claude Code or `.agents/skills/next-landmark/` for other assistants. Setup never stages, commits or pushes in your code repository, and it leaves the shared `.gitignore` alone.
 
-In a Git project, decide separately for the notes and the skill.
+### If you want to share
 
-**Notes:** Keep them in `.next-landmark/` or in a private GitHub repository cloned beside the project. For local notes, choose whether to exclude them on this machine. Without an exclusion, `git add .` can stage them.
+Say so in the setup prompt or when you see the plan:
 
-**Skill:** Install it in `.claude/skills/next-landmark/` for Claude Code or `.agents/skills/next-landmark/` for Codex or manual use. Leave it visible to Git for later review and commit, or exclude just that skill locally.
-
-For example, share the skill with the team by committing it after review. Keep personal task notes in a separate private repository. The skill contains no project notes.
-
-Setup never stages, commits or pushes in the code repository. It leaves the shared `.gitignore` alone. Only an explicitly approved new private notes repository gets an initial commit and push. Later edits don’t sync automatically.
+- **“Share the skill with the project.”** It stays visible to Git for you to review and commit. It contains no project notes.
+- **“Keep the notes in a private GitHub repository.”** They go in a separate repository, cloned beside the project. This one needs [`gh`](https://cli.github.com), signed in. You approve the exact files before the first push. Later edits don’t sync automatically.
+- **“Keep the notes visible to Git.”** Then `git add .` can stage them.
 
 ## Daily use
 
@@ -74,4 +72,4 @@ Daily use doesn’t install files, sync notes or change Git settings. To stop, r
 
 ## See also
 
-[Setup guide](SETUP.md) · [Skill](next-landmark/SKILL.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
+[Setup guide](SETUP.md) · [Setup options](SETUP-OPTIONS.md) · [Skill](next-landmark/SKILL.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
