@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="120" alt="Next Landmark logo: a stack of trail stones with an orange stone on top">
+
 # Next Landmark
 
 Don’t carry the whole journey. Just take the next step.
