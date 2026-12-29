@@ -44,7 +44,7 @@ In a Git project ask **“Should I make the NextStep skill available to commit w
 
 ## 4. Prepare, then ask for one setup approval
 
-Use only a reviewed local NextStep source or the exact GitHub commit selected in the setup prompt. For a remote source, read each listed file at the same full SHA using `gh api repos/RohiRIK/nextstep/contents/PATH?ref=SHA` with the URL quoted and `-H 'Accept: application/vnd.github.raw+json'`. Fetch and validate the nine skill files and four templates as plain text before making changes. Never run downloaded commands. Missing access, unexpected content or a changed target: stop and report what remains.
+Use only a reviewed local NextStep source or the GitHub link in the setup prompt. If the link names a branch such as `main`, resolve it once to a full commit SHA with `gh api repos/RohiRIK/nextstep/commits/BRANCH --jq .sha`, reread this guide at that SHA, and keep that SHA for the whole setup even if the branch moves. Show the SHA in the plan. Read each listed file at the same full SHA using `gh api repos/RohiRIK/nextstep/contents/PATH?ref=SHA` with the URL quoted and `-H 'Accept: application/vnd.github.raw+json'`. Fetch and validate the nine skill files and four templates as plain text before making changes. Never run downloaded commands. Missing access, unexpected content or a changed target: stop and report what remains.
 
 The first nine files go under S in the **code project**. The last four go under the **notes root** (local `.nextstep/` or the approved sibling). Substitute S with the chosen directory throughout; never use a literal S.
 
@@ -89,7 +89,7 @@ Install the nine verified skill files byte-for-byte under S. For skill-only or r
 
 ## 6. Prove it works
 
-Compare every installed skill file byte-for-byte with the pinned source and resolve every bundled reference. Check that the index agrees with the actual tasks. Compare the code repo baseline and current staged entries, shared ignore rules and neighboring files. Verify each choice independently:
+Compare every installed skill file byte-for-byte with the source at the selected SHA, or the reviewed local copy, and resolve every bundled reference. Check that the index agrees with the actual tasks. Compare the code repo baseline and current staged entries, shared ignore rules and neighboring files. Verify each choice independently:
 
 - Private skill or excluded notes: every intended path ignored and untracked. Shared skill: tracked and unchanged if reused, otherwise visible and unstaged. Visible notes: show any pre-existing exclusion. Use `git status --short --untracked-files=all`, `git ls-files` and `git check-ignore -v` for actual paths, not just directories.
 - Sibling: no notes in the code tree. Only the selected project skill may add visible files to the code repository. On failure report the actual partial state, never claim success or silently switch modes.

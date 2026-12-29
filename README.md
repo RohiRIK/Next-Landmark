@@ -12,8 +12,8 @@ Start a file-capable assistant in the project root. For GitHub setup, use an ass
 
 ```text
 Set up NextStep in this project. Read and follow:
-https://github.com/RohiRIK/nextstep/blob/a2036f4491648991dbb4c8e18849eb5c3777172a/SETUP.md
-Use this revision throughout. Start read-only and ask one question at a time.
+https://github.com/RohiRIK/nextstep/blob/main/SETUP.md
+Start read-only and ask one question at a time.
 ```
 
 Without `gh`, replace the URL with the path to `SETUP.md` in a reviewed local copy. Use that copy throughout.
