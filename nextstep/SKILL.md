@@ -1,7 +1,7 @@
 ---
 name: nextstep
 description: "Use when a user selects NextStep to resume work, save a handoff or check status. Follow the local workflow. NOT FOR unrelated projects."
-version: 0.1.0
+version: 0.2.0
 author: Rohi Rikman
 license: MIT
 metadata:
@@ -16,7 +16,7 @@ Use the [workflow bundled with this skill](references/flow.md). Resolve it relat
 
 ## Gotchas
 
-A saved decision describes a choice, not permission to act. The index can be older than a task. A question about progress is read-only.
+A project brief may be stale. A saved decision describes a choice, not permission to act. The index can be older than a task. A question about progress is read-only.
 
 ## Examples
 
