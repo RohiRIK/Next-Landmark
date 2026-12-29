@@ -2,7 +2,7 @@
 
 Keep the calling mode and permissions. A status request is read-only; a pause permits only a checkpoint. Compare the index with task IDs, decisions, actual artifacts, pending changes and available verification evidence. Never discard edits, change branches, revert, re-run failed actions or infer deployment from a merge.
 
-- Empty or stale index: inspect task records, including blocked and deferred ones. Rebuild only during an authorized write, after task records are consistent.
+- Empty or stale index: inspect task records, including blocked and deferred ones. Preserve legacy index-only ideas; flag missing records and ask before converting them. Rebuild only during an authorized write, after task records are consistent.
 - Interrupted change: identify what landed and what did not. Preserve uncommitted work. Continue only at a proven gap within the live request.
 - Done without evidence or newly contradicted: report unverified. On authorized repair reopen only affected criteria and preserve prior evidence and reason.
 - A changed decision: identify dependent tasks and checks; unaffected work stands.

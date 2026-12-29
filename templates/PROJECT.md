@@ -1,5 +1,7 @@
 # Project brief
 
+Notes policy: choose excluded, visible, sibling or outside Git during setup.
+
 ## Purpose and users
 
 ## What works and how we know
