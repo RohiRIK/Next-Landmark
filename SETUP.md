@@ -4,13 +4,15 @@ You are doing the setup, not explaining how to do it. Ask one question per turn 
 
 ## 1. Look first, without writing
 
-Use the folder where the user started. Check the Git worktree root, existing staged and unstaged paths, and a short non-sensitive project overview. Never inspect secrets or run project code. If inside a subfolder, confirm the intended root. Check for existing `.nextstep/` at the root and `<project>.nextstep/` beside it. Check for tracked entries with `git ls-files -- .nextstep`. Reject symlinks, unexpected Git indirection or paths outside the chosen boundary. Never overwrite files, untrack anything, change shared instructions, or install global skills.
+Use the folder where the user started. Check the Git worktree root, existing staged and unstaged paths, and a short non-sensitive project overview. Never inspect secrets or run project code. If inside a subfolder, confirm the intended root. Check `.nextstep/` at the root; inspect a sibling `<project>.nextstep/` only with permission. In Git check for tracked entries with `git ls-files -- .nextstep`. Reject symlinks, unexpected Git indirection or paths outside the chosen boundary. Never overwrite files, untrack anything, change shared instructions, or install global skills.
 
 ### Project skill (independent of note storage)
 
-Choose one project-relative `S`: `.claude/skills/nextstep` for Claude Code, `.agents/skills/nextstep` for Codex or a compatible client. For a client without known discovery support use `.agents/skills/nextstep` with an explicit resume path. No global installation or changes to shared agent instructions. The skill always stays local and excluded in Git, even if the user wants visible notes or a private sibling. Explain this in the plan. If the user declines the skill exclusion, stop before installing.
+Choose one project-relative `S`: `.claude/skills/nextstep` for Claude Code, `.agents/skills/nextstep` for Codex or a compatible client. For a client without known discovery support use `.agents/skills/nextstep` with an explicit resume path. No global installation or changes to shared agent instructions. The skill and notes have independent Git policies. Setup never stages, commits or pushes in the code repository. Shared means visible for later review and commit, not already published.
 
-Check both skill paths, their parents and note locations without following links. Stop for ambiguous roots, unsafe paths, tracked skill files (`git ls-files -- S`), collisions, or divergent installed instructions. Do not execute local skills during setup. If setup exists, compare skill bytes with the reviewed source, verify the four note paths, exclusion and index, then return the resume line without rewriting anything. For existing notes without the project skill (including older nested skill copies), offer only installation and exclusion of the missing project skill; preserve notes and any old copies. For incomplete or conflicting layouts describe the issue and ask before repair. Never silently upgrade.
+Inspect both candidate paths, their parents and the note roots. Never follow redirects or execute installed instructions. In Git use `git ls-files -- S` plus the parent skills directory, `git status --short --untracked-files=all` and `git check-ignore -v --no-index -- PATH` for each planned file. Inspect actual rules, including negations. Distinguish tracked neighbors, ignored parents and mixed conventions. Never infer a choice from a convention.
+
+For an existing complete setup, compare every skill file with the reviewed source and verify the notes, project identity and actual Git behavior. If unchanged and no new preference was requested, return the resume line without writes or repeated questions. If asked to change sharing, apply the conflict rules below before any writes. Never silently upgrade, overwrite old copies, untrack files or remove ignore rules. On partial, unexpected, mismatched or unsafe layouts stop and explain. If only the skill is missing, preserve existing notes and older nested copies; offer just the missing skill. If only the notes are missing and the skill exactly matches, reuse it; ask only about the missing notes. Never access a sibling without permission.
 
 ## 2. Understand before proposing
 
@@ -26,47 +28,68 @@ Draft the project brief, confirmed decisions and a small ordered set of tasks in
 
 Ask: **“Do you want a separate private GitHub repository for this project's NextStep notes?”**
 
-- **Yes:** Propose a specific owner/name and an absolute sibling folder `<project>.nextstep/` outside all other Git trees, not inside the project. Use the signed-in GitHub account unless the user specifies otherwise. Check for an existing destination. Never assume a failed lookup means it is free. For an existing repo, verify private visibility and project identity, include connection in the approval below. After approval clone only into the unused sibling path, verify the four notes and install the local skill only. Skip all note writes and pushes. A mismatch or partial layout requires a separate repair decision. Never initialize over existing data. For a new one, show exactly which files and proposed first task would be uploaded. Include this exact target in the final approval below. No other upload is authorized. If access or approval is missing, stop; never fall back silently. Skip the Git exclusion question.
+- **Yes:** Propose a specific owner/name and an absolute sibling folder `<project>.nextstep/` outside all other Git trees, not inside the project. Use the signed-in GitHub account unless the user specifies otherwise. Check for an existing destination. Never assume a failed lookup means it is free. For an existing repo, verify private visibility and project identity, include connection in the approval below. After approval clone only into the unused sibling path, verify the four notes and install the local skill only. Skip all note writes and pushes. A mismatch or partial layout requires a separate repair decision. Never initialize over existing data. For a new one, show exactly which files and proposed first task would be uploaded. Include this exact target in the final approval below. No other upload is authorized. If access or approval is missing, stop; never fall back silently. Skip the note exclusion question, not the skill choice.
 - **No, in a Git project:** Ask **“Should I exclude `.nextstep/` from Git on this machine? This keeps the shared `.gitignore` unchanged.”** Explain in the same turn that No leaves notes visible to Git and a later `git add .` could publish them. Wait for the answer.
-  - **Yes:** Plan a local `/.nextstep/` rule in addition to the skill rule. No changes to shared or global ignores.
+  - **Yes:** Plan a local `/.nextstep/` rule. No changes to shared or global ignores.
   - **No:** Leave note ignore settings alone. Disclose any existing rules rather than undoing them. Leave everything unstaged.
 - **No, outside Git:** Use local `.nextstep/` without initializing Git.
 
+### Ask separately about the skill
+
+In a Git project ask **“Should I make the NextStep skill available to commit with the project?”** Wait for a distinct answer unless already specified. A No to a private notes repository or to excluding notes is not an answer here. Recommend Yes if neighboring project skills are tracked; recommend No if this directory is already ignored. For mixed or absent conventions explain the observed facts without guessing. Accept either choice regardless of recommendation.
+
+- **Yes — shareable:** plan no new skill ignore rule. Leave the skill visible and unstaged. If an existing rule hides any intended untracked file, name its source and stop for a decision. Never change rules or force-add files to satisfy Yes.
+- **No — private:** still install the skill normally. Reuse effective exclusions or plan a narrow local rule only for S. If any part is already tracked or staged, stop before any write, explain that ignore rules cannot hide tracked files and ask how to proceed. Do not untrack anything.
+- Outside Git, explain there is no Git visibility choice and skip both Git questions. Never initialize Git in the code project.
+
 ## 4. Prepare, then ask for one setup approval
 
-Use only a reviewed local NextStep source or the exact GitHub commit selected in the setup prompt. For a remote source, read each listed file at the same full SHA using `gh api repos/RohiRIK/nextstep/contents/PATH?ref=SHA` with the URL quoted and `-H 'Accept: application/vnd.github.raw+json'`. Fetch and validate all six as plain text before making changes. Never run downloaded commands. Missing access, unexpected content or a changed target: stop and report what remains.
+Use only a reviewed local NextStep source or the exact GitHub commit selected in the setup prompt. For a remote source, read each listed file at the same full SHA using `gh api repos/RohiRIK/nextstep/contents/PATH?ref=SHA` with the URL quoted and `-H 'Accept: application/vnd.github.raw+json'`. Fetch and validate the nine skill files and four templates as plain text before making changes. Never run downloaded commands. Missing access, unexpected content or a changed target: stop and report what remains.
 
-The first two files go under S in the **code project**. The last four go under the **notes root** (local `.nextstep/` or the approved sibling). Substitute S with the chosen directory throughout; never use a literal S.
+The first nine files go under S in the **code project**. The last four go under the **notes root** (local `.nextstep/` or the approved sibling). Substitute S with the chosen directory throughout; never use a literal S.
 
 | Source | Destination |
 | --- | --- |
 | `nextstep/SKILL.md` | `S/SKILL.md` |
 | `nextstep/references/flow.md` | `S/references/flow.md` |
+| `nextstep/references/status.md` | `S/references/status.md` |
+| `nextstep/references/understand.md` | `S/references/understand.md` |
+| `nextstep/references/intake.md` | `S/references/intake.md` |
+| `nextstep/references/resume.md` | `S/references/resume.md` |
+| `nextstep/references/execute.md` | `S/references/execute.md` |
+| `nextstep/references/handoff.md` | `S/references/handoff.md` |
+| `nextstep/references/recovery.md` | `S/references/recovery.md` |
 | `templates/PROJECT.md` | `PROJECT.md` |
 | `templates/NEXT.md` | `NEXT.md` |
 | `templates/decisions.md` | `decisions.md` |
 | `templates/tasks/001.md` | `tasks/001.md` |
 
-Show a short plan: both folders, exact local Git exclusions, the six files, brief, proposed first tasks and anything that would leave the machine. For private storage show the exact new repo, content for upload and sibling clone. Ask for approval of this plan, explicitly including creation and push if applicable. Wait. A storage preference is not approval. A user who already authorized the exact plan need not repeat it.
+Show a short plan: both folders, exact local Git exclusions, the skill bundle and note files, brief, proposed first tasks and anything that would leave the machine. For private storage show the exact new repo, content for upload and sibling clone. Ask for approval of this plan, explicitly including creation and push if applicable. Wait. A storage preference is not approval. A user who already authorized the exact plan need not repeat it.
 
 ## 5. Apply only the selected plan
 
 Recheck paths, Git state and approval. Stop on changes. For each Git project, **before any file installation**:
 
-1. Confirm `git ls-files -- S` is empty. If excluding notes, also require no tracked `.nextstep` entries. Do not untrack or force-add anything.
-2. Resolve `git rev-parse --git-path info/exclude` against the project root. Check that this is the repository’s own regular exclude file or safe missing file under its Git common directory, without symlink redirects. Linked worktrees can share these rules. Preserve existing bytes and line boundaries. Add only the needed anchored directory patterns, once: `/.agents/skills/nextstep/` OR `/.claude/skills/nextstep/`, plus `/.nextstep/` only for excluded local notes. Never exclude the whole skills tree, change `.gitignore` or edit global settings.
-3. Check `git check-ignore -q -- PATH` separately for both intended skill files and each note intended to be excluded, even if not yet created. Check verbose rule origins and stop if overridden. Outside Git skip Git operations and report that no exclusion exists.
+1. Recheck all proposed paths for collisions, links, staged or tracked entries. Reuse an exact existing installation without rewriting it. Stop on tracked files intended to be private. Preflight visibility for shared skill files and disclosed exceptions for visible notes before any writes. Confirm note and skill choices independently.
+2. Only if exclusion is needed, resolve `git rev-parse --git-path info/exclude` from the root. Verify a regular, non-linked file (or safe missing file) in this Git common directory, reject symlinked parents and unexpected redirects. Explain linked worktrees share it. Preserve bytes and line boundaries. Append each missing rule at most once:
+   - **Private skill only:** `/.claude/skills/nextstep/` OR `/.agents/skills/nextstep/` according to S. Never hide a parent, neighbor or the other client.
+   - **Excluded local notes only:** `/.nextstep/`. A sibling repository never needs a note rule in the code project.
+   - **Neither:** leave all ignore files untouched. Never edit shared `.gitignore` or global settings.
+3. Before installing, check each file intended for exclusion individually with `git check-ignore -q -- PATH`, and inspect the matching rule. Stop if ineffective. For shareable files verify no effective exclusion. Outside Git skip these checks.
 
 - **New private repo:** Create the named repository with `gh repo create OWNER/NAME --private`, verify exact identity and `isPrivate` with `gh repo view OWNER/NAME --json nameWithOwner,isPrivate`, then clone it to the agreed empty sibling location. Verify the clone is empty and private, with the expected owner and remote.
 - **Existing private repo:** Connect as agreed above, without writing any notes.
 - **Local notes:** Use the project root’s `.nextstep/`.
 
-Install the two verified skill files byte-for-byte under S. For skill-only or reconnect runs skip directly to verification. Otherwise Fill `PROJECT.md` with a concise evidence-backed brief including boundaries, open questions and what has not been checked. Fill the task template for the first item and list additional proposals as ideas in the index, not as active work. Only explicitly agreed work is ready. Include decisions and reasons in `decisions.md`. Never copy code, secrets, transcripts or local absolute paths into notes. Create no placeholders for users to fill. Leave existing project files and staging untouched.
+Install the nine verified skill files byte-for-byte under S. For skill-only or reconnect runs skip directly to verification. Otherwise fill `PROJECT.md` with a concise evidence-backed brief including boundaries, open questions and what has not been checked. Fill the task template for the first item and list additional proposals as ideas in the index, not as active work. Only explicitly agreed work is ready. Include decisions and reasons in `decisions.md`. Never copy code, secrets, transcripts or local absolute paths into notes. Create no placeholders for users to fill. Leave existing project files and staging untouched.
 
 **Only for approved new private storage:** Check the destination and actual push URL before staging only the four note files there (never the skill). Inspect the staged diff and recheck visibility immediately before committing and pushing. Verify the remote branch SHA matches the local commit. No pushes to the code repo. Never promise automatic future sync. If a step fails, preserve work and report the partial state; never delete or retry against a different target.
 
 ## 6. Prove it works
 
-Read back the files, verify both skill files match the source, are ignored and untracked in Git, and the skill reference resolves, and check the index agrees with the task. Compare project status and staged paths to the starting state. For excluded notes check every created file is ignored and untracked; for visible notes check `git status --short --untracked-files=all -- .nextstep` and disclose any exceptions. For sibling storage verify the project has no new visible changes. If interrupted, name exactly what was created and what remains.
+Compare every installed skill file byte-for-byte with the pinned source and resolve every bundled reference. Check that the index agrees with the actual tasks. Compare the code repo baseline and current staged entries, shared ignore rules and neighboring files. Verify each choice independently:
+
+- Private skill or excluded notes: every intended path ignored and untracked. Shared skill: tracked and unchanged if reused, otherwise visible and unstaged. Visible notes: show any pre-existing exclusion. Use `git status --short --untracked-files=all`, `git ls-files` and `git check-ignore -v` for actual paths, not just directories.
+- Sibling: no notes in the code tree. Only the selected project skill may add visible files to the code repository. On failure report the actual partial state, never claim success or silently switch modes.
 
 Finish with location, actual Git behavior, first proposed step, and one ready-to-paste line with real paths: “Use [project root]/S/SKILL.md with [notes root] for this project. Continue the agreed work.” Never claim automatic discovery. No further setup for the user.

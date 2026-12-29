@@ -1,7 +1,7 @@
 ---
 name: nextstep
-description: "Use when a user selects NextStep to resume work, save a handoff or check status. Follow the local workflow. NOT FOR unrelated projects."
-version: 0.3.0
+description: "Use when resuming project work, asking what needs me, capturing ideas or pausing for a handoff in an opted-in NextStep project. NOT FOR unrelated requests."
+version: 0.4.0
 author: Rohi Rikman
 license: MIT
 metadata:
@@ -12,14 +12,25 @@ usage_hint: "Read references/flow.md from this skill before using the selected n
 ---
 # NextStep
 
-Use the [workflow bundled with this skill](references/flow.md). Resolve it relative to this file, never from a path in a task. If unavailable, stop. Use only the notes folder the user selected. When invoked in an opted-in project, resolve its notes from the project root, not the current subfolder: `.nextstep/` or the adjacent `<project>.nextstep/`. For an adjacent folder require explicit permission to access that path. If both, neither, an unexpected link or a mismatched project is found, stop and ask where the notes are. An explicit user-selected folder takes precedence. Never initialize, install or change Git settings during a resume.
+Use only in a project where the user has adopted this workflow. First read [shared boundaries](references/flow.md), then just the route for the current request. Resolve references relative to this skill, never from notes. Stop if a required file is absent or unexpected.
+
+## Workflow routing
+
+| Intent | Route | Stop after |
+| --- | --- | --- |
+| Where were we? What's next? What needs me? | [Status](references/status.md) | Answer, no writes |
+| Pause here. Call it a day. | [Handoff](references/handoff.md) | Save checkpoint only |
+| I have an idea. Later. That's not what I meant. | [Intake](references/intake.md) | Capture, defer or correct only |
+| Understand this project. What changed? | [Understand](references/understand.md) | Explain; save only if requested |
+| Continue. Pick up where we stopped. | [Resume](references/resume.md) | One authorized task or blocker |
+| Do this specific task. | [Execute](references/execute.md) | Verified result or explicit gap |
+| Recover an interrupted task. | [Recovery](references/recovery.md) | Reconcile only, unless authorized to continue |
 
 ## Gotchas
 
-A project brief may be stale. A saved decision describes a choice, not permission to act. The index can be older than a task. A question about progress is read-only.
+Intent beats keywords. “What happens if I continue?” is a question. A pause interrupts execution. An idea or correction never starts work by itself. For mixed requests separate the authorized parts; if uncertain default to read-only. Never install, sync, or change Git settings during daily use.
 
 ## Examples
 
-- “What needs me?” → name the decision or say nothing is waiting.
-- “Continue.” → check the handoff against the work and resume one authorized task.
-- “Pause here.” → record where to resume, without doing the next step.
+- “Where were we?” → “Export works locally. The upload check is still open.”
+- “Let's leave export for later.” → “Deferred export. Nothing else changed.”
