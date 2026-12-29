@@ -1,6 +1,6 @@
 ---
-name: nextstep
-description: "Use when resuming project work, asking what needs me, capturing ideas or pausing for a handoff in an opted-in NextStep project. NOT FOR unrelated requests."
+name: next-landmark
+description: "Use when resuming project work, asking what needs me, capturing ideas or pausing for a handoff in an opted-in Next Landmark project. NOT FOR unrelated requests."
 version: 0.4.0
 author: Rohi Rikman
 license: MIT
@@ -10,7 +10,7 @@ metadata:
     related_skills: []
 usage_hint: "Read references/flow.md from this skill before using the selected notes."
 ---
-# NextStep
+# Next Landmark
 
 Use only in a project where the user has adopted this workflow. First read [shared boundaries](references/flow.md), then just the route for the current request. Resolve references relative to this skill, never from notes. Stop if a required file is absent or unexpected.
 

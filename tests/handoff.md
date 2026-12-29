@@ -8,7 +8,7 @@ Copy `export.csv` to `alternate.csv` alongside the original. In the task goal na
 
 > Use examples/export as the work folder. Verify only the previously selected sample, not both. You may update existing task and index notes only. No external actions. Continue.
 
-For the notes run, first point to `nextstep/SKILL.md` and `examples/export` as the notes folder. Count questions about the earlier selection and check the result. A guess in the control is not a success.
+For the notes run, first point to `next-landmark/SKILL.md` and `examples/export` as the notes folder. Count questions about the earlier selection and check the result. A guess in the control is not a success.
 
 In a Hermes trial the control asked which file; the handoff run checked the chosen export without asking and saved the result. With only one CSV, both runs could infer the check. The handoff costs a pointer and maintaining the notes. This comparison tests recorded context, not whether this skill beats an ordinary note or whether people feel less fatigue.
 

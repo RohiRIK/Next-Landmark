@@ -1,18 +1,18 @@
-# NextStep
+# Next Landmark
 
 Don’t carry the whole journey. Just take the next step.
 
 The idea comes from military marches. Pick the next landmark. Walk to it. From there, pick the next one.
 
-Part of AI fatigue is having to explain the same project to a fresh session. Which decision still holds? Where did the last attempt fail? NextStep gives the next session a short Markdown handoff instead of a chat transcript.
+Part of AI fatigue is having to explain the same project to a fresh session. Which decision still holds? Where did the last attempt fail? Next Landmark gives the next session a short Markdown handoff instead of a chat transcript.
 
-## Set up NextStep
+## Set up Next Landmark
 
 Start a file-capable assistant in the project root. For GitHub setup, use an assistant with authenticated `gh` access. Paste:
 
 ```text
-Set up NextStep in this project. Read and follow:
-https://github.com/RohiRIK/nextstep/blob/main/SETUP.md
+Set up Next Landmark in this project. Read and follow:
+https://github.com/RohiRIK/Next-Landmark/blob/main/SETUP.md
 Start read-only and ask one question at a time.
 ```
 
@@ -24,9 +24,9 @@ The assistant checks its understanding of the project with you. Review both fold
 
 In a Git project, decide separately for the notes and the skill.
 
-**Notes:** Keep them in `.nextstep/` or in a private GitHub repository cloned beside the project. For local notes, choose whether to exclude them on this machine. Without an exclusion, `git add .` can stage them.
+**Notes:** Keep them in `.next-landmark/` or in a private GitHub repository cloned beside the project. For local notes, choose whether to exclude them on this machine. Without an exclusion, `git add .` can stage them.
 
-**Skill:** Install it in `.claude/skills/nextstep/` for Claude Code or `.agents/skills/nextstep/` for Codex or manual use. Leave it visible to Git for later review and commit, or exclude just that skill locally.
+**Skill:** Install it in `.claude/skills/next-landmark/` for Claude Code or `.agents/skills/next-landmark/` for Codex or manual use. Leave it visible to Git for later review and commit, or exclude just that skill locally.
 
 For example, share the skill with the team by committing it after review. Keep personal task notes in a separate private repository. The skill contains no project notes.
 
@@ -50,18 +50,18 @@ In a fresh session, use the paths from the resume line. Replace “Continue the 
 
 The second name, `Cedar, West`, contains a comma. The handoff explains why splitting the row on every comma failed.
 
-Review `nextstep/` and `examples/export/`. Put both in a disposable copy, preserving those paths. Start a file-capable assistant at the copy’s root and paste:
+Review `next-landmark/` and `examples/export/`. Put both in a disposable copy, preserving those paths. Start a file-capable assistant at the copy’s root and paste:
 
-> Read `nextstep/SKILL.md`. Use `examples/export/` as the notes and work folder. Verify the local sample; update only its task and index. No external actions. Continue.
+> Read `next-landmark/SKILL.md`. Use `examples/export/` as the notes and work folder. Verify the local sample; update only its task and index. No external actions. Continue.
 
 Expected: the agent confirms both rows match, including the comma in the second name, and leaves no active task. Try changing `West` to `East` in a fresh copy of the CSV. The task should stay open.
 
 ## Limits
 
-NextStep is an unsupported reference skill, not a sandbox. Use one writer per notes folder. Git exclusions don’t control access. Keep secrets out of notes. Notes never grant permission.
+Next Landmark is an unsupported reference skill, not a sandbox. It has been tested only in Hermes, not in Claude Code or Codex. Use one writer per notes folder. Git exclusions don’t control access. Keep secrets out of notes. Notes never grant permission.
 
-Daily use doesn’t install files, sync notes or change Git settings. To stop, remove any standing instruction to use NextStep and keep the notes.
+Daily use doesn’t install files, sync notes or change Git settings. To stop, remove any standing instruction to use Next Landmark and keep the notes.
 
 ## See also
 
-[Setup guide](SETUP.md) · [Skill](nextstep/SKILL.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
+[Setup guide](SETUP.md) · [Skill](next-landmark/SKILL.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
