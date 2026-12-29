@@ -12,7 +12,7 @@ Start a file-capable assistant in the project root. For GitHub setup, use an ass
 
 ```text
 Set up NextStep in this project. Read and follow:
-https://github.com/RohiRIK/nextstep/blob/66972ca1c7f119e44c92c4f00deae2592c922cda/SETUP.md
+https://github.com/RohiRIK/nextstep/blob/eb0ce91c6f5908c004a0710a203a778de1b74614/SETUP.md
 Use this revision throughout. Start read-only and ask one question at a time.
 ```
 
