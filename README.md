@@ -10,7 +10,9 @@ Part of AI fatigue is having to explain the same project to a fresh session. Whi
 
 ## An idea, not a product
 
-This is a concept: a way to shift more of the work to the AI and still understand what it does. I put it together in a few days and use it for my personal projects.
+This is a concept: a way to shift more of the work to the AI and still understand what it does.
+
+I tested the idea for a few weeks across my personal and work projects, and it eventually evolved into Next Landmark. I put this version together in a few days.
 
 I don’t know if I will keep developing it as open source. If it makes people think and come up with different ideas, that would be amazing. Fork it, change it, or [share your idea](https://github.com/RohiRIK/Next-Landmark/issues).
 
@@ -66,7 +68,7 @@ Expected: the agent confirms both rows match, including the comma in the second 
 
 ## Limits
 
-Next Landmark is an unsupported reference skill, not a sandbox. It has been tested only in Hermes, not in Claude Code or Codex. Use one writer per notes folder. Git exclusions don’t control access. Keep secrets out of notes. Notes never grant permission.
+Next Landmark is an unsupported reference skill, not a sandbox. The idea has had weeks of use, but this packaged version is new, so expect rough edges. Use one writer per notes folder. Git exclusions don’t control access. Keep secrets out of notes. Notes never grant permission.
 
 Daily use doesn’t install files, sync notes or change Git settings. To stop, remove any standing instruction to use Next Landmark and keep the notes.
 
