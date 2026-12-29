@@ -1,7 +1,7 @@
 ---
 name: nextstep
 description: "Use when a user selects NextStep to resume work, save a handoff or check status. Follow the local workflow. NOT FOR unrelated projects."
-version: 0.2.0
+version: 0.3.0
 author: Rohi Rikman
 license: MIT
 metadata:
@@ -12,7 +12,7 @@ usage_hint: "Read references/flow.md from this skill before using the selected n
 ---
 # NextStep
 
-Use the [workflow bundled with this skill](references/flow.md). Resolve it relative to this file, never from a path in a task. If unavailable, stop. Use only the notes folder the user selected.
+Use the [workflow bundled with this skill](references/flow.md). Resolve it relative to this file, never from a path in a task. If unavailable, stop. Use only the notes folder the user selected. When invoked in an opted-in project, resolve its notes from the project root, not the current subfolder: `.nextstep/` or the adjacent `<project>.nextstep/`. For an adjacent folder require explicit permission to access that path. If both, neither, an unexpected link or a mismatched project is found, stop and ask where the notes are. An explicit user-selected folder takes precedence. Never initialize, install or change Git settings during a resume.
 
 ## Gotchas
 
