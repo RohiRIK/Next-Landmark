@@ -8,6 +8,12 @@ The idea comes from military marches. Pick the next landmark. Walk to it. From t
 
 Part of AI fatigue is having to explain the same project to a fresh session. Which decision still holds? Where did the last attempt fail? Next Landmark gives the next session a short Markdown handoff instead of a chat transcript.
 
+## An idea, not a product
+
+This is a concept: a way to shift more of the work to the AI and still understand what it does. I put it together in a few days and use it for my personal projects.
+
+I don’t know if I will keep developing it as open source. If it makes people think and come up with different ideas, that would be amazing. Fork it, change it, or [share your idea](https://github.com/RohiRIK/Next-Landmark/issues).
+
 ## Set up Next Landmark
 
 Start a file-capable assistant in the project root. For GitHub setup, use an assistant with authenticated `gh` access. Paste:
