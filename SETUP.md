@@ -66,7 +66,7 @@ The first nine files go under S in the **code project**. The last four go under 
 
 Expand the task template to one unique `tasks/NNN.md` per accepted item, including suggestions saved as ideas. Include every planned path in the visibility checks and approval. Never leave an idea only in the index.
 
-Show a short plan: both folders, exact local Git exclusions, the skill bundle and note files, brief, proposed taskss and anything that would leave the machine. For private storage show the exact new repo, content for upload and sibling clone. Ask for approval of this plan, explicitly including creation and push if applicable. Wait. A storage preference is not approval. A user who already authorized the exact plan need not repeat it.
+Show a short plan: both folders, exact local Git exclusions, the skill bundle and note files, brief, proposed tasks and anything that would leave the machine. For private storage show the exact new repo, content for upload and sibling clone. Ask for approval of this plan, explicitly including creation and push if applicable. Wait. A storage preference is not approval. A user who already authorized the exact plan need not repeat it.
 
 ## 5. Apply only the selected plan
 
