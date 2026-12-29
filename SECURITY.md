@@ -1,6 +1,12 @@
 # Security and support
 
-This private prototype has no supported releases, update service or guaranteed response time. Collaborators: contact the repository owner privately through the channel used to arrange access. Share the affected revision and a minimal synthetic example, never secrets or real handoffs. Do not post sensitive details in an issue. A verified private reporting route is required before a public release.
+## Report a vulnerability
+
+Report it privately to the maintainer, Rohi Rikman, through GitHub: open the **Security** tab and choose **Report a vulnerability**, or use the [private report form](https://github.com/RohiRIK/Next-Landmark/security/advisories/new). Do not post sensitive details in an issue. Include the affected commit, what can go wrong and a minimal synthetic example, never secrets or real handoffs.
+
+## Support
+
+This is a personal project shared as an idea. Only the current `main` branch may receive fixes. Replies are best effort, with no guaranteed response time.
 
 ## Trust only what you reviewed
 
