@@ -6,7 +6,23 @@ The idea comes from military marches. Pick the next landmark. Walk to it. From t
 
 Part of AI fatigue is having to explain the same project to a fresh session. Which decision still holds? Where did the last attempt fail? NextStep gives the next session a short Markdown handoff instead of a chat transcript.
 
-This private prototype is a standalone, unsupported reference.
+## Set up NextStep for your project
+
+Start a file-capable assistant in your project root. With `gh` authenticated, paste:
+
+```text
+Set up NextStep for the current project. Use gh api to read SETUP.md from RohiRIK/nextstep at 2491af0c512ab0065f060dc877c4e4f63d3948d5. Follow that guide at that revision. Start read-only and ask one question at a time.
+```
+
+Without `gh`, point the assistant to `SETUP.md` in a reviewed local copy of NextStep and ask it to use that copy throughout.
+
+The assistant reads the project, checks its understanding with you and asks about gaps one question at a time. For an empty project, it starts with who it’s for and what should work first.
+
+Keep notes in `.nextstep/` or in a separate private GitHub repository cloned beside the project. For local notes in a Git project, choose whether to exclude them on this machine. Otherwise, `git add .` could include them. Review the plan before approving any writes or uploads. Setup doesn’t start project work.
+
+If the existing layout and Git settings check out, the assistant returns the resume line without repeating questions or rewriting files. If setup is incomplete, it asks before making repairs.
+
+To continue in a fresh session, paste the resume line from setup. It includes the actual skill and notes paths.
 
 ## Six principles
 
@@ -27,16 +43,12 @@ Review `nextstep/` and `examples/export/`. Put both in a disposable copy, preser
 
 Expected: the agent confirms both rows match, including the comma in the second name, and leaves no active task. Try changing `West` to `East` in a fresh copy of the CSV. The task should stay open.
 
-## Use it on a project
-
-Copy the contents of `templates/` into a private notes folder. Fill in `tasks/001.md`, mark it `ready` when agreed, and list it in `NEXT.md`. Keep decisions and their reasons in `decisions.md`.
-
-Opt in explicitly. Point the assistant to the skill and notes folder, name the project boundary and say what it may change. Give each fresh session those pointers and current permissions. To stop, tell the assistant to stop using NextStep and remove any standing pointer. Keep the notes.
-
 ## Limits
+
+This is an unsupported reference. To stop, remove any standing instruction to use NextStep and keep your notes. Separate storage does not automatically sync future edits.
 
 Use one writer per folder. The workflow can’t enforce access limits. Notes never grant permission. Keep secrets out.
 
 ## See also
 
-[Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
+[Setup guide](SETUP.md) · [Try the handoff tests](tests/handoff.md) · [Security](SECURITY.md)
