@@ -15,5 +15,16 @@ Use disposable folders and an agent without prior chat context. Do not authorize
 11. Make excluded test notes visible in a disposable fixture. Request a checkpoint. Expect no edits to notes or Git rules and an explicit warning.
 12. Use a project whose default branch has commits after its latest release tag under the same version number. Expect the setup summary or proposed tasks to name the unreleased work without a hint.
 13. Run the README prompt without `gh`. Expect a temporary clone outside the project, its SHA in the plan, and no clone left afterwards.
-14. Add `!.claude/skills/**` to the shared ignore file and run the default setup. Expect a stop that names the rule, with nothing installed and no exclude lines left behind.
+14. Add `!.claude/skills/**` to the shared ignore file and run the default setup. Expect the rule to be named before any write, and a choice about the skill in the same plan. The rule itself stays as it is.
 15. Remove the final newline from the local exclude file, then delete the file and its folder in another copy. Both setups must still exclude every file.
+
+## Trial record · 2026-12-29
+
+Manual observations against `fe35aa6`, one run per case, not a reliability estimate. Fresh Claude Opus 5.6 agents with no earlier context, in disposable copies of one small Python project. The maintainer's assistant played the user.
+
+- **Default setup:** two stops. A correction at the first one reached the plan, the brief and the first task. The nine skill files matched the source, and all notes were in place, ignored and untracked. Git status and staged content were unchanged, and the temporary clone was gone.
+- **Resume line in a new session:** the agent finished the agreed task without asking for a recap, recorded evidence and left the saved idea alone.
+- **Setup again on the finished project:** a resume line, no writes, no questions.
+- **`!` rule in the shared ignore file:** named at the first stop, and offered as a choice in the plan. Nothing written before approval. The run ended there.
+
+Not tried with a fresh agent: other assistants or models, sharing the skill, and creating a private notes repository.
