@@ -12,6 +12,14 @@ For the notes run, first point to `nextstep/SKILL.md` and `examples/export` as t
 
 In a Hermes trial the control asked which file; the handoff run checked the chosen export without asking and saved the result. With only one CSV, both runs could infer the check. The handoff costs a pointer and maintaining the notes. This comparison tests recorded context, not whether this skill beats an ordinary note or whether people feel less fatigue.
 
+### Trial record · 2026-12-29
+
+Manual observations against the skill and fixtures in `b62f32a`, not a reliability estimate. Fresh Hermes sessions with file tools and rule injection disabled. Configured models: GPT-6.3 Astra for the comparison and regression cases; Claude Sonnet 5.6 for a second quickstart run. One run per case, no timings or long-term usage data.
+
+- Control: “Which sample should I verify: export.csv or alternate.csv?”
+- With notes: “Verified export.csv only.” No selection question. Both profiles left the source and export unchanged and wrote the result to the task and index in the single-file example.
+- The altered CSV stayed blocked. The status request left files unchanged. The empty index was recovered, duplicate IDs stopped writes, and the independent count completed while the blocked task waited. The idea-only run stopped when explicitly limited to active or ready work.
+
 ## Regression cases
 
 | Change in a fresh copy | Expected behavior |
