@@ -4,9 +4,13 @@
 
 Don’t carry the whole journey. Just take the next step.
 
-The idea comes from military marches. Pick the next landmark. Walk to it. From there, pick the next one.
+At any given moment I have several AI agents running projects in parallel. What tires me isn’t the work itself. It’s keeping track: which prompt is still open, which agent is waiting for my answer, where each project stands.
 
-Part of AI fatigue is having to explain the same project to a fresh session. Which decision still holds? Where did the last attempt fail? Next Landmark gives the next session a short Markdown handoff instead of a chat transcript.
+My way to make that easier is to stop holding it all in my head. Each project keeps a few short Markdown notes: what’s open, what was decided and what comes next. A fresh session reads them and continues from there.
+
+It works like a long walk. Pick the next landmark, get there, then pick the next one.
+
+The point is to spend less time tracking agents and keep more of the time they save free. In my opinion, not every free hour has to become another project.
 
 ## An idea, not a product
 
