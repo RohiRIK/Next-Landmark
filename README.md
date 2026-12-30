@@ -18,7 +18,7 @@ This is a concept: a way to shift more of the work to the AI and still understan
 
 I tested the idea for a few weeks across my personal and work projects, and it eventually evolved into Next Landmark. I put this version together in a few days.
 
-I don’t know if I will keep developing it as open source. If it makes people think and come up with different ideas, that would be amazing. Fork it, change it, or [share your idea](https://github.com/RohiRIK/Next-Landmark/issues).
+If it makes people think and come up with different ideas, that would be amazing. Fork it, change it, or [share your idea](https://github.com/RohiRIK/Next-Landmark/issues).
 
 ## Set up Next Landmark
 
